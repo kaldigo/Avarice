@@ -1,0 +1,28 @@
+name: Check Avarice
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['pluginmaster.json']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ./.github/actions/build
+      - shell: pwsh
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py' -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/package_release.py --tag v2.2.0.16
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/check_package.py --tag v2.2.0.16

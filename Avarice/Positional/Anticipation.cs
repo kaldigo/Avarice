@@ -72,7 +72,10 @@ internal static unsafe class Anticipation
 
 		AnticipationHint hint;
 		if (!TryWrath(target, out hint) && !TryRotationSolver(out hint))
-			hint = FromCombo();
+			// An empty Wrath response is meaningful, including for another target.
+			hint = P.currentProfile.UseWrathCombo && P.WrathComboWatcher.Available
+				? AnticipationHint.Empty
+				: FromCombo();
 
 		lastResolveFrame = frame;
 		lastResolveTarget = target.GameObjectId;

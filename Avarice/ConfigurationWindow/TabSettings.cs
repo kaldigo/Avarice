@@ -100,14 +100,14 @@ internal static class TabSettings
                 {
                     Ui.CheckboxHelp("Use Wrath Combo for the next positional", ref P.currentProfile.UseWrathCombo,
                         rsr
-                            ? "Uses Wrath Combo when it has a next positional. Otherwise Rotation Solver or your combo."
-                            : "Uses Wrath Combo when it has a next positional. Otherwise your combo.");
+                            ? "Checks Wrath first, then enabled Rotation Solver. While Wrath responds, local combo prediction stays off."
+                            : "Uses Wrath Combo while connected, including when no positional is needed. Local predictions resume on disconnect.");
                 }
                 if (rsr)
                 {
                     Ui.CheckboxHelp("Use Rotation Solver for the next positional", ref P.currentProfile.UseRotationSolver,
                         wrath
-                            ? "Uses Rotation Solver when Wrath is unused or has no hint. Otherwise your combo."
+                            ? "Uses Rotation Solver when Wrath is unused or has no hint."
                             : "Uses Rotation Solver when it has a next positional. Otherwise your combo.");
                 }
             }

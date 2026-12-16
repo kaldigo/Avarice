@@ -1,0 +1,26 @@
+{
+  "internal_name": "Avarice",
+  "repository": "kaldigo/Avarice",
+  "minimum_version": "2.2.0.15",
+  "project": "Avarice/Avarice.csproj",
+  "build": "Avarice/bin/Release",
+  "required_dlls": [
+    "Avarice.dll",
+    "CsvHelper.dll",
+    "ECommons.dll",
+    "KamiToolKit.dll",
+    "Pictomancy.dll",
+    "PunishLib.dll",
+    "SharpDX.D3DCompiler.dll",
+    "SharpDX.DXGI.dll",
+    "SharpDX.Direct2D1.dll",
+    "SharpDX.Direct3D11.dll",
+    "SharpDX.Mathematics.dll",
+    "SharpDX.dll",
+    "SixLabors.ImageSharp.dll"
+  ],
+  "licenses": {
+    "LICENCE.md": "LICENCE.md",
+    "PunishLib/LICENCE.md": "licenses/PunishLib.md"
+  }
+}
