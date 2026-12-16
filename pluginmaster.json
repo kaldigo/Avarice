@@ -1,1 +1,29 @@
-[{"InternalName":"Avarice","AssemblyVersion":"0.0.0.0"}]
+[
+  {
+    "Author": "kawaii, NightmareXIV, Wah",
+    "Name": "Avarice",
+    "InternalName": "Avarice",
+    "AssemblyVersion": "2.2.0.16",
+    "Description": "Positional feedback with pixel perfect rear/flank tracking, range indicators, and more.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/kaldigo/Avarice",
+    "Tags": [
+      "combat"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/kaldigo/Avarice/v2.2.0.16/Assets/avarice_icon.png",
+    "Punchline": "Positional feedback with pixel perfect rear/flank tracking, range indicators, and more.",
+    "AcceptsFeedback": true,
+    "IsTestingExclusive": true,
+    "TestingAssemblyVersion": "2.2.0.16",
+    "TestingDalamudApiLevel": 15,
+    "Changelog": "Validated source update. Development preview; native acceptance remains separate.",
+    "DownloadLinkInstall": "https://github.com/kaldigo/Avarice/releases/download/v2.2.0.16/Avarice.zip",
+    "DownloadLinkUpdate": "https://github.com/kaldigo/Avarice/releases/download/v2.2.0.16/Avarice.zip",
+    "DownloadLinkTesting": "https://github.com/kaldigo/Avarice/releases/download/v2.2.0.16/Avarice.zip"
+  }
+]
