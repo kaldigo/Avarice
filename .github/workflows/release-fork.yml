@@ -1,6 +1,8 @@
 name: Release plugin
 on:
   push:
+    branches: [testing]
+    paths-ignore: ['pluginmaster.json']
     tags: ['v*']
   workflow_dispatch:
     inputs:
@@ -28,7 +30,7 @@ jobs:
     timeout-minutes: 35
     env:
       SOURCE_COMMIT: ${{ inputs.source_commit || github.sha }}
-      DEFAULT_BRANCH: master
+      DEFAULT_BRANCH: testing
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,8 +47,8 @@ jobs:
           BASE_COMMIT: ${{ inputs.base_commit }}
           UPSTREAM_COMMIT: ${{ inputs.upstream_commit }}
         run: |
-          git merge-base --is-ancestor $env:SOURCE_COMMIT origin/master
-          if ($LASTEXITCODE) { throw 'Release source is not on master' }
+          git merge-base --is-ancestor $env:SOURCE_COMMIT origin/testing
+          if ($LASTEXITCODE) { throw 'Release source is not on testing' }
           if ($env:BASE_COMMIT -or $env:UPSTREAM_COMMIT) {
             if (-not $env:BASE_COMMIT -or -not $env:UPSTREAM_COMMIT) { throw 'Incomplete routine release receipt' }
             python tools/upstream_policy.py --base $env:BASE_COMMIT --upstream $env:UPSTREAM_COMMIT --head $env:SOURCE_COMMIT --output "$env:RUNNER_TEMP/release-policy.json"
@@ -85,4 +87,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         with:
-          default-branch: master
+          default-branch: testing

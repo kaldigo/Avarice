@@ -5,6 +5,8 @@ p=argparse.ArgumentParser();p.add_argument('--tag',required=True);a=p.parse_args
 cfg=json.loads((root/'release-config.json').read_text());name=cfg['internal_name'];out=root/'artifacts'
 feed=json.loads((out/'pluginmaster.json').read_text());assert len(feed)==1
 m=feed[0];assert m['InternalName']==name and m['AssemblyVersion']==a.tag[1:]
+assert m['IsTestingExclusive'] is True and m['TestingAssemblyVersion']==m['AssemblyVersion']
+assert m['TestingDalamudApiLevel']==m['DalamudApiLevel']==15
 url=f"https://github.com/{cfg['repository']}/releases/download/{a.tag}/{name}.zip"
 assert all(m[k]==url for k in ['DownloadLinkInstall','DownloadLinkUpdate','DownloadLinkTesting'])
 assert m['RepoUrl']=='https://github.com/'+cfg['repository']
