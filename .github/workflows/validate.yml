@@ -13,8 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
           persist-credentials: false
+      # ECommons is a NuGet dependency. Only PunishLib is registered in .gitmodules.
+      - run: git submodule update --init -- PunishLib
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -23,8 +23,9 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
-          submodules: recursive
           persist-credentials: false
+      # ECommons is a NuGet dependency. Only PunishLib is registered in .gitmodules.
+      - run: git submodule update --init -- PunishLib
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -76,8 +77,8 @@ jobs:
             SYNC_BRANCH="codex/upstream-conflict-${upstream:0:12}-${base:0:8}"
             git switch -c "$SYNC_BRANCH" "$upstream"
           else
-            git submodule sync --recursive
-            git submodule update --init --recursive
+            git submodule sync -- PunishLib
+            git submodule update --init -- PunishLib
           fi
           echo "branch=$SYNC_BRANCH" >> "$GITHUB_OUTPUT"
           echo "conflict=$conflict" >> "$GITHUB_OUTPUT"
